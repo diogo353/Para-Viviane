@@ -1,0 +1,615 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #ffb3d9 0, #1a1a2e 50%, #000000 100%);
+    color: #fdfdfd;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fundo escuro com leve blur */
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.12), rgba(0, 0, 0, 0.9));
+    z-index: -2;
+}
+
+/* Tela inicial */
+.tela-inicial {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+.conteudo-inicial {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2.5rem 2rem;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    max-width: 480px;
+    width: 100%;
+    backdrop-filter: blur(12px);
+}
+
+.titulo-digitando {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    background: #ffd166;
+    margin-left: 3px;
+    animation: blink 0.7s infinite;
+}
+
+.subtitulo {
+    margin-bottom: 1.5rem;
+    color: #f5f5f5;
+    font-size: 1rem;
+}
+
+.aviso-som {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #ffd6ff;
+}
+
+.btn-principal {
+    background: linear-gradient(135deg, #ff758f, #fca311);
+    border: none;
+    color: #1b1b1b;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(252, 163, 17, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn-principal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(252, 163, 17, 0.6);
+    filter: brightness(1.05);
+}
+
+/* Conteúdo principal */
+
+.principal {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+}
+
+.secao {
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 24px;
+    padding: 1.8rem 1.4rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+}
+
+.secao h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: #ffd166;
+}
+
+.secao p {
+    line-height: 1.6;
+    color: #f1f1f1;
+}
+
+/* Player música */
+
+.player-musica {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 209, 102, 0.3);
+}
+
+.btn-icone {
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.btn-icone:hover {
+    transform: scale(1.05);
+}
+
+.player-texto {
+    font-size: 0.9rem;
+    color: #ffeaa7;
+}
+
+/* Carrossel de fotos */
+
+.secao-fotos {
+    text-align: center;
+}
+
+.carrossel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin: 1rem 0;
+}
+
+.foto-container {
+    width: 260px;
+    height: 260px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 209, 102, 0.6);
+    background: #111;
+}
+
+.foto-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.foto-container img.animar {
+    transform: scale(1.06);
+}
+
+.seta {
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.seta:hover {
+    background: rgba(255, 209, 102, 0.25);
+    transform: translateY(-1px);
+}
+
+.legenda-foto {
+    margin-top: 0.6rem;
+    font-style: italic;
+    color: #ffeaa7;
+    font-size: 0.95rem;
+}
+
+.indicadores {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+}
+
+.indicador {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.indicador.ativo {
+    background: #ffd166;
+}
+
+/* Versículo */
+
+.secao-versiculo {
+    text-align: center;
+}
+
+.versiculo {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.referencia {
+    font-size: 0.9rem;
+    color: #ffd6ff;
+}
+
+.versiculo-legenda {
+    font-size: 0.95rem;
+    color: #ffeaa7;
+}
+
+/* Linha do tempo */
+
+.secao-linha-tempo .linha-tempo {
+    margin-top: 1rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.secao-linha-tempo .linha-tempo::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #ffd166, transparent);
+}
+
+.item-tempo {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.bolinha {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffd166;
+    margin-right: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.texto-tempo h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+}
+
+/* Motivos */
+
+.secao-motivos {
+    text-align: center;
+}
+
+.motivos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+}
+
+.motivo-card {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 20px;
+    padding: 0.9rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 209, 102, 0.2);
+}
+
+.motivo-card .icone {
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+/* Cartas surpresas */
+
+.secao-cartas {
+    text-align: center;
+}
+
+.cartas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+}
+
+.carta {
+    padding: 0.8rem 1rem;
+    border-radius: 16px;
+    border: 1px dashed rgba(255, 209, 102, 0.5);
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffeaa7;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.carta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.texto-carta {
+    margin-top: 1rem;
+    font-style: italic;
+    color: #ffd6ff;
+}
+
+/* Mensagem secreta */
+
+.secao-secreta {
+    text-align: center;
+}
+
+.explicacao-secreta {
+    margin-bottom: 0.8rem;
+}
+
+.mensagem-secreta {
+    margin-top: 1rem;
+    padding: 1.1rem;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(255, 209, 102, 0.3);
+    text-align: left;
+}
+
+/* Pergunta */
+
+.secao-pergunta {
+    text-align: center;
+}
+
+/* Final */
+
+.secao-final {
+    text-align: center;
+}
+
+.btn-whatsapp {
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+/* Corações flutuando */
+
+.coracoes-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.coracao {
+    position: absolute;
+    font-size: 1.2rem;
+    opacity: 0.7;
+    animation: subir 6s linear infinite;
+}
+
+/* Utilitários */
+
+.escondido {
+    display: none;
+}
+
+/* Animações básicas */
+
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+    50.01%, 100% {
+        opacity: 0;
+    }
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(-20px);
+        opacity: 0;
+    }
+}
+
+/* Animações de entrada das seções */
+
+.fade-in {
+    animation: fadeIn 0.9s ease-out;
+}
+
+.float-up {
+    animation: floatUp 1.1s ease-out;
+}
+
+.slide-down {
+    animation: slideDown 0.9s ease-out;
+}
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.7s ease-out;
+}
+
+.fade-up.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-up-delay {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: all 0.8s ease-out 0.1s;
+}
+
+.fade-up-delay.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-left {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: all 0.7s ease-out;
+}
+
+.slide-left.visivel {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-right {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.7s ease-out;
+}
+
+.slide-right.visivel {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.zoom-in {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 0.7s ease-out;
+}
+
+.zoom-in.visivel {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.wobble {
+    opacity: 0;
+    transform: translateY(20px) rotate(-1deg);
+    transition: all 0.7s ease-out;
+}
+
+.wobble.visivel {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+}
+
+.bounce-in {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.7s ease-out;
+}
+
+.bounce-in.visivel {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Botão pulsando */
+
+.pulse {
+    animation: pulse 1.8s infinite;
+}
+
+/* Keyframes */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes floatUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+/* Responsivo */
+
+@media (max-width: 768px) {
+    .conteudo-inicial {
+        padding: 2rem 1.4rem;
+    }
+
+    .titulo-digitando {
+        font-size: 1.5rem;
+    }
+
+    .principal {
+        padding: 1.5rem 0.8rem 3rem;
+    }
+
+    .secao {
+        padding: 1.4rem 1.1rem;
+        border-radius: 18px;
+    }
+
+    .foto-container {
+        width: 220px;
+        height: 220px;
+    }
+
+    .player-musica {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .carrossel {
+        gap: 0.4rem;
+    }
+
+    .seta {
+        width: 30px;
+        height: 30px;
+    }
+
+    .foto-container {
+        width: 200px;
+        height: 200px;
+    }
+
+    .secao h2 {
+        font-size: 1.3rem;
+    }
+
+    .secao p {
+        font-size: 0.95rem;
+    }
+}

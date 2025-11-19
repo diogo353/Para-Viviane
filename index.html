@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Viviane 💛</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="background-overlay"></div>
+
+    <!-- áudio dentro da pasta musicas -->
+    <audio id="musica" src="musicas/musica.mp3" preload="auto"></audio>
+
+    <!-- Tela inicial -->
+    <section id="tela-inicial" class="tela-inicial fade-in">
+        <div class="conteudo-inicial float-up">
+            <h1 class="titulo-digitando">
+                <span class="typing" id="typing-text"></span>
+                <span class="cursor"></span>
+            </h1>
+            <p class="subtitulo">
+                Posso te mostrar algo que fiz com carinho pra você, Linda?
+            </p>
+            <button id="btn-ver" class="btn-principal pulse">
+                Quero ver 💛
+            </button>
+            <p class="aviso-som">Ativa o som se aparecer a caixinha de permissão 🎧</p>
+        </div>
+    </section>
+
+    <!-- Conteúdo principal -->
+    <main id="principal" class="principal escondido">
+        <!-- Controles da música -->
+        <div class="player-musica slide-down">
+            <button id="btn-play" class="btn-icone escondido">▶️</button>
+            <button id="btn-pause" class="btn-icone">⏸️</button>
+            <span class="player-texto">Essa música é pra você 💿</span>
+        </div>
+
+        <!-- Seção das fotos -->
+        <section class="secao secao-fotos fade-up" data-anim="fade-up">
+            <h2>Alguns momentos seus, Viviane 💖</h2>
+            <div class="carrossel">
+                <button class="seta seta-esquerda" id="prev-foto">❮</button>
+                <div class="foto-container">
+                    <!-- fotos dentro da pasta imagens -->
+                    <img id="foto-atual" src="imagens/foto1.jpg" alt="Foto da Viviane" />
+                </div>
+                <button class="seta seta-direita" id="next-foto">❯</button>
+            </div>
+            <p id="legenda-foto" class="legenda-foto">
+                Essa é a prova de que Deus caprichou na sua beleza 😍
+            </p>
+            <div class="indicadores" id="indicadores"></div>
+        </section>
+
+        <!-- Se eu pudesse te dizer algo -->
+        <section class="secao secao-texto slide-left" data-anim="slide-left">
+            <h2>Se eu pudesse te dizer algo…</h2>
+            <p>
+                Talvez eu não saiba o jeito certo de falar, mas sei que você é uma pessoa que eu admiro muito.
+                Gosto do seu jeito, do seu sorriso e de como você ilumina qualquer lugar que chega.
+            </p>
+            <p>
+                Fiz essa página só pra te lembrar que você é especial pra mim, Linda. 💛
+            </p>
+        </section>
+
+        <!-- Versículo -->
+        <section class="secao secao-versiculo zoom-in" data-anim="zoom-in">
+            <h2>Quando eu penso em você, lembro disso…</h2>
+            <p class="versiculo">
+                “Você é toda linda, minha querida; em você não há defeito algum.”<br />
+                <span class="referencia">Cânticos 4:7</span>
+            </p>
+            <p class="versiculo-legenda">
+                Quando leio isso, de verdade, lembro de você.
+            </p>
+        </section>
+
+        <!-- Linha do tempo / sentimento -->
+        <section class="secao secao-linha-tempo slide-right" data-anim="slide-right">
+            <h2>Um pouco do que eu sinto por você…</h2>
+            <div class="linha-tempo">
+                <div class="item-tempo">
+                    <span class="bolinha"></span>
+                    <div class="texto-tempo">
+                        <h3>Quando te conheci</h3>
+                        <p>
+                            Eu não fazia ideia do quanto você ia se tornar importante pra mim.
+                        </p>
+                    </div>
+                </div>
+                <div class="item-tempo">
+                    <span class="bolinha"></span>
+                    <div class="texto-tempo">
+                        <h3>Depois de um tempo</h3>
+                        <p>
+                            Cada conversa, cada detalhe seu, foi só confirmando que você é diferente.
+                        </p>
+                    </div>
+                </div>
+                <div class="item-tempo">
+                    <span class="bolinha"></span>
+                    <div class="texto-tempo">
+                        <h3>Hoje</h3>
+                        <p>
+                            Hoje eu só sei que gosto muito de você e que fiz isso só pra te ver sorrir um pouco. 💛
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Motivos -->
+        <section class="secao secao-motivos fade-up-delay" data-anim="fade-up-delay">
+            <h2>Alguns motivos que te fazem incrível ✨</h2>
+            <div class="motivos-grid">
+                <div class="motivo-card">
+                    <span class="icone">🌟</span>
+                    <p>Seu jeito verdadeiro</p>
+                </div>
+                <div class="motivo-card">
+                    <span class="icone">😄</span>
+                    <p>Seu sorriso que melhora qualquer dia</p>
+                </div>
+                <div class="motivo-card">
+                    <span class="icone">💬</span>
+                    <p>A forma como você fala e se expressa</p>
+                </div>
+                <div class="motivo-card">
+                    <span class="icone">💖</span>
+                    <p>Seu coração, que é diferente</p>
+                </div>
+                <div class="motivo-card">
+                    <span class="icone">✨</span>
+                    <p>O jeito que você faz falta, mesmo sem perceber</p>
+                </div>
+                <div class="motivo-card">
+                    <span class="icone">🌙</span>
+                    <p>O fato de você ser você. E isso já é muito.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Surpresa: cartas de elogios -->
+        <section class="secao secao-cartas bounce-in" data-anim="bounce-in">
+            <h2>Algumas coisas que eu vejo em você 💌</h2>
+            <div class="cartas-grid">
+                <button class="carta" data-texto="Você é muito mais incrível do que imagina.">
+                    Abrir carta 1
+                </button>
+                <button class="carta" data-texto="Seu sorriso tem o poder de mudar qualquer dia.">
+                    Abrir carta 2
+                </button>
+                <button class="carta" data-texto="Eu realmente admiro o seu jeito de ser.">
+                    Abrir carta 3
+                </button>
+                <button class="carta" data-texto="Você é um presente de Deus na vida de quem te conhece.">
+                    Abrir carta 4
+                </button>
+            </div>
+            <p id="texto-carta" class="texto-carta"></p>
+        </section>
+
+        <!-- Mensagem secreta -->
+        <section class="secao secao-secreta wobble" data-anim="wobble">
+            <h2>Mensagem secreta 🙈</h2>
+            <p class="explicacao-secreta">
+                Clique no botão abaixo para ver uma coisa que eu queria muito te dizer.
+            </p>
+            <button id="btn-mensagem" class="btn-principal">
+                Ver mensagem 💌
+            </button>
+            <div id="mensagem-secreta" class="mensagem-secreta escondido">
+                <p>
+                    Então, Viviane… eu não sei falar bonito, mas sei sentir.
+                    E eu sinto que você é especial pra caramba, de verdade.
+                </p>
+                <p>
+                    Eu te chamo de Linda porque, pra mim, é isso que você é:
+                    linda no rosto, no jeito e no coração.
+                </p>
+                <p>
+                    Não fiz esse site pra te pressionar ou deixar nada pesado.
+                    Só queria que você soubesse que eu gosto muito de você
+                    e que você é importante pra mim. 💛
+                </p>
+            </div>
+        </section>
+
+        <!-- Seção frase final fofa -->
+        <section class="secao secao-pergunta bounce-in" data-anim="bounce-in">
+            <h2>Posso te confessar uma coisa? 💬</h2>
+            <p>
+                Eu não sei se você vai achar isso bobeira, mas eu realmente fico feliz só de ver você bem.
+                Se esse site conseguir arrancar pelo menos um sorriso seu, já valeu a pena.
+            </p>
+        </section>
+
+        <!-- Final -->
+        <section class="secao secao-final fade-up" data-anim="fade-up">
+            <p>
+                Não sei o que você vai achar disso, mas fiz de coração.
+                Obrigado por existir, Viviane. Você é especial pra mim, Linda. 💛
+            </p>
+            <!-- Botão com seu WhatsApp -->
+            <a 
+                href="https://wa.me/5581991998831?text=Eu%20vi%20o%20site%20que%20você%20fez%20pra%20mim%20💛" 
+                class="btn-principal btn-whatsapp"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Se quiser falar comigo… 😅
+            </a>
+        </section>
+    </main>
+
+    <!-- Corações flutuando -->
+    <div class="coracoes-container" id="coracoes-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
